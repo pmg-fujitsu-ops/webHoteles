@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Hotel - LuxeStay</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🏨 LuxeStay</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="about.html">Sobre Nosotros</a></li>
+                    <li><a href="hotels.html">Hoteles</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="openLoginModal()">Login</button>
+                <button class="btn-register" onclick="openRegisterModal()">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL REGISTER -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Registrarse</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <input type="password" placeholder="Confirmar Contraseña" required>
+                <button type="submit" class="btn-submit">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL BOOKING -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Hacer Reserva</h2>
+            <div class="booking-form">
+                <div class="form-group">
+                    <label for="checkIn">Check-in:</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out:</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Huéspedes:</label>
+                    <select id="guests">
+                        <option>1 Persona</option>
+                        <option>2 Personas</option>
+                        <option>3 Personas</option>
+                        <option>4+ Personas</option>
+                    </select>
+                </div>
+                <div class="price-summary">
+                    <div class="price-line">
+                        <span>Precio por noche:</span>
+                        <span id="pricePerNight">$250</span>
+                    </div>
+                    <div class="price-line">
+                        <span>Noches:</span>
+                        <span id="nightCount">-</span>
+                    </div>
+                    <div class="price-line total">
+                        <span>Total:</span>
+                        <span id="totalPrice">$0</span>
+                    </div>
+                </div>
+                <button class="btn-reserve" onclick="reserveHotel()">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- PRIMERA SECCIÓN: GALERÍA + INFORMACIÓN BÁSICA (LADO A LADO) -->
+        <div class="hotel-detail-container">
+            <!-- GALLERY IZQUIERDA -->
+            <section class="hotel-gallery">
+                <div class="main-image">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1631049307038-da31f70d5c0f?w=800&h=500&fit=crop" alt="Hotel">
+                </div>
+                <div class="thumbnail-gallery">
+                    <!-- Se cargan dinámicamente desde JavaScript -->
+                </div>
+            </section>
+
+            <!-- INFORMACIÓN DERECHA -->
+            <div class="hotel-right-column">
+                <!-- HEADER INFO -->
+                <section class="hotel-header-info">
+                    <h1 id="hotelName">Hotel Nombre</h1>
+                    
+                    <div class="hotel-meta">
+                        <span id="hotelRating" class="rating">⭐⭐⭐⭐⭐ 5.0</span>
+                        <span id="hotelLocation" class="location">📍 País, Ciudad</span>
+                    </div>
+
+                    <!-- SERVICIOS POPULARES -->
+                    <div class="popular-services" id="popularServices">
+                        <span class="service-badge">🏊 Piscina</span>
+                        <span class="service-badge">📶 Wi-Fi Gratis</span>
+                        <span class="service-badge">🛎️ Recepción 24h</span>
+                        <span class="service-badge">🏋️ Gimnasio</span>
+                    </div>
+
+                    <!-- DESCRIPCIÓN DE LA CIUDAD -->
+                    <div class="city-description">
+                        <p id="cityText">Descripción de la ciudad</p>
+                    </div>
+
+                    <!-- DESCRIPCIÓN BREVE DE LA HABITACIÓN -->
+                    <div class="room-brief-description">
+                        <h4>Habitación</h4>
+                        <p id="roomBriefText">Descripción breve de la habitación</p>
+                    </div>
+                </section>
+
+                <!-- BOTÓN CENTRADO DE RESERVAR -->
+                <div class="reserve-button-container">
+                    <button class="btn-reserve-large" onclick="openBookingModal()">Reservar Ahora</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DISPONIBILIDAD -->
+        <div class="hotel-availability-box">
+            <div class="availability-section">
+                <h4>Verifica Disponibilidad</h4>
+                <p class="availability-note">Selecciona tus fechas de entrada y salida para ver precios actualizados</p>
+                <div class="quick-dates">
+                    <div class="date-input-wrapper">
+                        <label>Fecha de Entrada</label>
+                        <input type="date" id="quickCheckIn" placeholder="Entrada">
+                    </div>
+                    <div class="date-input-wrapper">
+                        <label>Fecha de Salida</label>
+                        <input type="date" id="quickCheckOut" placeholder="Salida">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEGUNDA SECCIÓN: INFORMACIÓN COMPLETA FULL WIDTH -->
+        <div class="hotel-detail-full-section">
+            <!-- INFORMACIÓN DE LA HABITACIÓN -->
+            <section class="room-details-section">
+                <h2>Información de la Habitación</h2>
+                <div class="room-info-grid">
+                    <div class="info-item">
+                        <strong>Tipo:</strong> <span id="roomType">Suite Deluxe</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Capacidad:</strong> <span id="roomCapacity">2-3 Personas</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Tamaño:</strong> <span id="roomSize">45m²</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Amenidades:</strong> <span id="roomAmenities">Wi-Fi, Aire Acondicionado, Minibar, Smart TV</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SERVICIOS Y COMODIDADES -->
+            <section class="amenities-section">
+                <h2>Servicios y Comodidades</h2>
+                <div class="amenities-grid">
+                    <div class="amenity">🏊 Piscina</div>
+                    <div class="amenity">🏋️ Gimnasio</div>
+                    <div class="amenity">🍽️ Restaurante</div>
+                    <div class="amenity">🛎️ Recepción 24h</div>
+                    <div class="amenity">📶 Wi-Fi Gratis</div>
+                    <div class="amenity">🧖 Spa</div>
+                    <div class="amenity">🎵 Bar</div>
+                    <div class="amenity">🚗 Estacionamiento</div>
+                </div>
+            </section>
+
+            <!-- INFORMACIÓN ESTRUCTURADA EN GRID -->
+            <section class="info-structured-section">
+                <h2>Lo que ofrece este alojamiento</h2>
+                
+                <div class="info-grid-container">
+                    <div class="info-section">
+                        <h3>Ideal para tu estancia</h3>
+                        <ul class="info-list" id="sectionIdealFor">
+                            <li>✓ Baño privado</li>
+                            <li>✓ Aire acondicionado</li>
+                            <li>✓ Escritorio de trabajo</li>
+                            <li>✓ Wifi gratis</li>
+                            <li>✓ TV de pantalla plana</li>
+                            <li>✓ Teléfono</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Zona de estar</h3>
+                        <ul class="info-list" id="sectionLivingArea">
+                            <li>✓ Televisión</li>
+                            <li>✓ Sala de estar</li>
+                            <li>✓ Sofá</li>
+                            <li>✓ Minibar</li>
+                            <li>✓ Zona de estar separada</li>
+                            <li>✓ Escritorio</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Baño</h3>
+                        <ul class="info-list" id="sectionBath">
+                            <li>✓ Papel higiénico</li>
+                            <li>✓ Toallas</li>
+                            <li>✓ Ducha</li>
+                            <li>✓ Bañera</li>
+                            <li>✓ Artículos de aseo</li>
+                            <li>✓ Secador de pelo</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Comida y bebida</h3>
+                        <ul class="info-list" id="sectionFood">
+                            <li>✓ Restaurante</li>
+                            <li>✓ Bar</li>
+                            <li>✓ Servicio de habitaciones</li>
+                            <li>✓ Desayuno</li>
+                            <li>✓ Minibar</li>
+                            <li>✓ Servicio de café</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Internet y entretenimiento</h3>
+                        <ul class="info-list" id="sectionInternet">
+                            <li>✓ Wi-Fi gratis</li>
+                            <li>✓ Televisión de pantalla plana</li>
+                            <li>✓ Canales por satélite</li>
+                            <li>✓ T.V. con canales</li>
+                            <li>✓ Películas bajo demanda</li>
+                            <li>✓ Música</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Seguridad y acceso</h3>
+                        <ul class="info-list" id="sectionSecurity">
+                            <li>✓ Llave aceso</li>
+                            <li>✓ Acceso 24h</li>
+                            <li>✓ Vigilancia CCTV</li>
+                            <li>✓ Alarma de seguridad</li>
+                            <li>✓ Caja fuerte</li>
+                            <li>✓ Seguridad 24h</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DESCRIPCIÓN -->
+            <section class="description-section">
+                <h2>Descripción</h2>
+                <p id="hotelDescription">Descripción del hotel</p>
+            </section>
+
+            <!-- UBICACIÓN -->
+            <section class="location-section">
+                <h2>Ubicación del Hotel</h2>
+                <div class="hotel-map-container">
+                    <iframe id="hotelMap" class="hotel-map" src="" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+
+            <!-- INFORMACIÓN IMPORTANTE -->
+            <section class="important-info-section">
+                <h2>Información Importante</h2>
+                <div class="important-info">
+                    <div class="info-item">
+                        <strong>📋 Check-in:</strong> A partir de las 15:00
+                    </div>
+                    <div class="info-item">
+                        <strong>🔑 Check-out:</strong> Antes de las 11:00
+                    </div>
+                    <div class="info-item">
+                        <strong>🆔 Documento requerido:</strong> Se aceptan pasaporte y DNI
+                    </div>
+                    <div class="info-item">
+                        <strong>💳 Métodos de pago:</strong> Tarjeta de crédito, PayPal, Transferencia
+                    </div>
+                </div>
+                <h3 style="margin-top: 2rem;">Reglas de Cancelación</h3>
+                <p>Cancelación gratuita hasta 7 días antes de la llegada. Después de este período, se cobra el 50% del total.</p>
+            </section>
+
+            <!-- RATINGS SECTION -->
+            <section class="ratings-section-container">
+                <h2>Valoraciones de Huéspedes</h2>
+                <div class="ratings-section">
+                    <div class="overall-rating">
+                        <div class="rating-number">9.2</div>
+                        <div class="rating-label">Excelente</div>
+                        <p class="rating-count">Basado en 324 comentarios</p>
+                    </div>
+                    <div class="ratings-breakdown">
+                        <div class="rating-item">
+                            <span class="rating-category">Limpieza</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 95%;"></div>
+                            </div>
+                            <span class="rating-number">9.5</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-category">Comodidad</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 92%;"></div>
+                            </div>
+                            <span class="rating-number">9.2</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-category">Ubicación</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 98%;"></div>
+                            </div>
+                            <span class="rating-number">9.8</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-category">Personal</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 90%;"></div>
+                            </div>
+                            <span class="rating-number">9.0</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-category">Relación Calidad-Precio</span>
+                            <div class="rating-bar">
+                                <div class="rating-fill" style="width: 88%;"></div>
+                            </div>
+                            <span class="rating-number">8.8</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMMENTS SECTION -->
+            <section class="comments-section-container">
+                <h2>Comentarios de Huéspedes</h2>
+                <div class="comments-section">
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <strong>María García</strong>
+                                <span class="comment-date">Viaje en pareja • Hace 2 semanas</span>
+                            </div>
+                            <span class="comment-rating">⭐⭐⭐⭐⭐ 9/10</span>
+                        </div>
+                        <div class="comment-title"><strong>Excelente experiencia en Madrid</strong></div>
+                        <p class="comment-text">Hotel muy bien ubicado en el centro de Madrid. La habitación es amplia y muy limpia. El personal es atento y amable. La zona de desayuno es muy agradable. Sin duda volvería a reservar aquí. El único pequeño inconveniente es que el wifi puede ser un poco lento en momentos de mucha ocupación.</p>
+                        <div class="comment-pros-cons">
+                            <span class="pro">✓ Ubicación perfecta</span>
+                            <span class="pro">✓ Personal amable</span>
+                            <span class="con">✗ WiFi lento en horas punta</span>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <strong>Juan López</strong>
+                                <span class="comment-date">Viaje de negocios • Hace 1 mes</span>
+                            </div>
+                            <span class="comment-rating">⭐⭐⭐⭐ 8/10</span>
+                        </div>
+                        <div class="comment-title"><strong>Buena relación calidad-precio</strong></div>
+                        <p class="comment-text">Hotel ideal para un viaje rápido de negocios. Las habitaciones tienen escritorio y todo lo necesario para trabajar. El check-in fue rápido y sin problemas. La cama es muy cómoda. Me gustó también que tengan servicio de room service 24 horas. Muy buen precio para la calidad ofrecida.</p>
+                        <div class="comment-pros-cons">
+                            <span class="pro">✓ Buen precio</span>
+                            <span class="pro">✓ Room service 24h</span>
+                            <span class="pro">✓ Desayuno completo</span>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <strong>Sophie Martin</strong>
+                                <span class="comment-date">Viaje en familia • Hace 3 semanas</span>
+                            </div>
+                            <span class="comment-rating">⭐⭐⭐⭐⭐ 10/10</span>
+                        </div>
+                        <div class="comment-title"><strong>Perfecto para familias</strong></div>
+                        <p class="comment-text">Nos alojamos en una suite familiar y fue todo perfecto. Los niños disfrutaron mucho. El personal fue muy amable con los niños, ofreciendo almohadas extras y servicio de babysitter. La ubicación es excelente para visitar los principales monumentos de Madrid. Desayuno de calidad con muchas opciones. ¡Definitivamente volveremos!</p>
+                        <div class="comment-pros-cons">
+                            <span class="pro">✓ Apto para familias</span>
+                            <span class="pro">✓ Personal con niños</span>
+                            <span class="pro">✓ Zona segura</span>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <strong>Carlos Rodríguez</strong>
+                                <span class="comment-date">Viaje de ocio • Hace 1 mes</span>
+                            </div>
+                            <span class="comment-rating">⭐⭐⭐⭐ 8/10</span>
+                        </div>
+                        <div class="comment-title"><strong>Buen hotel, pequeño detalle en la limpieza</strong></div>
+                        <p class="comment-text">En general fue una buena experiencia. La habitación es espaciosa y bien equipada. El punto negativo fue que cuando llegamos encontramos una pequeña mancha en el sofá que fue limpiada rápidamente por el personal. El bar del hotel es muy cómodo y el servicio rápido. Muy recomendable.</p>
+                        <div class="comment-pros-cons">
+                            <span class="pro">✓ Habitación espaciosa</span>
+                            <span class="pro">✓ Buen bar</span>
+                            <span class="con">✗ Limpieza inicial deficiente</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-more-comments">Ver más comentarios</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sobre LuxeStay</h4>
+                <ul>
+                    <li><a href="about.html">Acerca de Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Prensa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Reservas</h4>
+                <ul>
+                    <li><a href="hotels.html">Buscar Hoteles</a></li>
+                    <li><a href="#">Ofertas Especiales</a></li>
+                    <li><a href="#">Guía de Viajes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxeStay. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+</body>
+</html>

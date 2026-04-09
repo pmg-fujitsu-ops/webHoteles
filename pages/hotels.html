@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoteles - LuxeStay</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🏨 LuxeStay</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="about.html">Sobre Nosotros</a></li>
+                    <li><a href="hotels.html" class="active">Hoteles</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="openLoginModal()">Login</button>
+                <button class="btn-register" onclick="openRegisterModal()">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL REGISTER -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Registrarse</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <input type="password" placeholder="Confirmar Contraseña" required>
+                <button type="submit" class="btn-submit">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="page-header">
+            <h1>Nuestros Hoteles</h1>
+            <p>Encuentra el hotel perfecto para tu próxima aventura</p>
+        </section>
+
+        <!-- FILTERS SECTION -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre, ciudad o país..." onkeyup="filterHotels()">
+                    <button onclick="filterHotels()">Buscar</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="priceRange">Precio por noche: $<span id="priceValue">500</span></label>
+                        <input type="range" id="priceRange" min="50" max="500" value="500" oninput="updatePriceFilter()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="ratingFilter">Calificación Mínima:</label>
+                        <select id="ratingFilter" onchange="filterHotels()">
+                            <option value="0">Todas</option>
+                            <option value="3">3+ Estrellas</option>
+                            <option value="4">4+ Estrellas</option>
+                            <option value="5">5 Estrellas</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOTELS GRID -->
+        <section class="hotels-section">
+            <div id="hotelsGrid" class="hotels-grid">
+                <!-- Los hoteles se cargarán aquí con JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sobre LuxeStay</h4>
+                <ul>
+                    <li><a href="about.html">Acerca de Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Prensa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Reservas</h4>
+                <ul>
+                    <li><a href="hotels.html">Buscar Hoteles</a></li>
+                    <li><a href="#">Ofertas Especiales</a></li>
+                    <li><a href="#">Guía de Viajes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxeStay. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+</body>
+</html>

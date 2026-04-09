@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - LuxeStay</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🏨 LuxeStay</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="about.html">Sobre Nosotros</a></li>
+                    <li><a href="hotels.html">Hoteles</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="profile-container">
+            <!-- SIDEBAR NAVIGATION -->
+            <aside class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">👤</div>
+                    <h3 id="userName">Juan Pérez</h3>
+                </div>
+                <nav class="profile-nav">
+                    <button class="nav-btn active" onclick="switchTab('reservations')">📋 Mis Reservas</button>
+                    <button class="nav-btn" onclick="switchTab('bookings')">✈️ Mis Viajes</button>
+                    <button class="nav-btn" onclick="switchTab('personal')">👤 Información Personal</button>
+                    <button class="nav-btn" onclick="switchTab('payment')">💳 Información de Pago</button>
+                    <button class="nav-btn" onclick="switchTab('preferences')">⚙️ Preferencias</button>
+                </nav>
+            </aside>
+
+            <!-- CONTENT AREA -->
+            <section class="profile-content">
+                <!-- RESERVATIONS TAB -->
+                <div id="reservations-tab" class="profile-tab active">
+                    <h2>Mis Reservas Actuales</h2>
+                    <div class="reservations-list">
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <h3>Hotel Plaza Mayor</h3>
+                                <span class="status confirmed">Confirmada</span>
+                            </div>
+                            <div class="reservation-details">
+                                <p><strong>Ubicación:</strong> Madrid, España</p>
+                                <p><strong>Fecha de Check-in:</strong> 15 de Abril, 2026</p>
+                                <p><strong>Fecha de Check-out:</strong> 18 de Abril, 2026</p>
+                                <p><strong>Habitación:</strong> Suite Deluxe (2-3 personas)</p>
+                                <p><strong>Total:</strong> $750.00</p>
+                            </div>
+                            <div class="reservation-actions">
+                                <button class="btn-secondary">Ver Detalles</button>
+                                <button class="btn-secondary">Modificar</button>
+                                <button class="btn-danger">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="reservation-card">
+                            <div class="reservation-header">
+                                <h3>Hotel Mediterranean Vista</h3>
+                                <span class="status pending">Pendiente</span>
+                            </div>
+                            <div class="reservation-details">
+                                <p><strong>Ubicación:</strong> Barcelona, España</p>
+                                <p><strong>Fecha de Check-in:</strong> 25 de Mayo, 2026</p>
+                                <p><strong>Fecha de Check-out:</strong> 28 de Mayo, 2026</p>
+                                <p><strong>Habitación:</strong> Habitación Superior</p>
+                                <p><strong>Total:</strong> $600.00</p>
+                            </div>
+                            <div class="reservation-actions">
+                                <button class="btn-secondary">Ver Detalles</button>
+                                <button class="btn-secondary">Modificar</button>
+                                <button class="btn-danger">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOOKINGS TAB -->
+                <div id="bookings-tab" class="profile-tab">
+                    <h2>Mis Viajes Completados</h2>
+                    <div class="bookings-list">
+                        <div class="booking-card">
+                            <div class="booking-header">
+                                <h3>Hotel Eiffel Tower Luxury</h3>
+                                <span class="status completed">Completado</span>
+                            </div>
+                            <div class="booking-details">
+                                <p><strong>Ubicación:</strong> París, Francia</p>
+                                <p><strong>Fechas:</strong> 10 - 12 de Marzo, 2026</p>
+                                <p><strong>Calificación:</strong> ⭐⭐⭐⭐⭐ 5/5</p>
+                                <p><strong>Tu opinión:</strong> "Excelente experiencia, muy recomendado"</p>
+                            </div>
+                            <div class="booking-actions">
+                                <button class="btn-secondary">Ver Recibo</button>
+                                <button class="btn-secondary">Dejar Comentario</button>
+                            </div>
+                        </div>
+
+                        <div class="booking-card">
+                            <div class="booking-header">
+                                <h3>Hotel Bell Tower Firenze</h3>
+                                <span class="status completed">Completado</span>
+                            </div>
+                            <div class="booking-details">
+                                <p><strong>Ubicación:</strong> Florencia, Italia</p>
+                                <p><strong>Fechas:</strong> 1 - 4 de Marzo, 2026</p>
+                                <p><strong>Calificación:</strong> ⭐⭐⭐⭐⭐ 5/5</p>
+                                <p><strong>Tu opinión:</strong> "Hermoso lugar, perfectamente ubicado"</p>
+                            </div>
+                            <div class="booking-actions">
+                                <button class="btn-secondary">Ver Recibo</button>
+                                <button class="btn-secondary">Dejar Comentario</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONAL INFO TAB -->
+                <div id="personal-tab" class="profile-tab">
+                    <h2>Información Personal</h2>
+                    <form class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Nombre:</label>
+                                <input type="text" id="firstName" value="Juan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Apellido:</label>
+                                <input type="text" id="lastName" value="Pérez" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" value="juan@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Teléfono:</label>
+                            <input type="tel" id="phone" value="+34 666 123 456">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">País:</label>
+                                <input type="text" id="country" value="España">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Ciudad:</label>
+                                <input type="text" id="city" value="Madrid">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address">Dirección:</label>
+                                <input type="text" id="address" value="Calle Principal, 123">
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">Código Postal:</label>
+                                <input type="text" id="postalCode" value="28001">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Guardar Cambios</button>
+                            <button type="button" class="btn-secondary" onclick="cancelEdit()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PAYMENT INFO TAB -->
+                <div id="payment-tab" class="profile-tab">
+                    <h2>Información de Pago</h2>
+                    
+                    <div class="payment-methods">
+                        <h3>Métodos de Pago Guardados</h3>
+                        <div class="payment-card">
+                            <div class="card-info">
+                                <p><strong>💳 Tarjeta de Crédito</strong></p>
+                                <p>Visa - Última dígitos: 4242</p>
+                                <p>Vencimiento: 12/2026</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-secondary">Editar</button>
+                                <button class="btn-danger">Eliminar</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="card-info">
+                                <p><strong>💳 Tarjeta de Débito</strong></p>
+                                <p>Mastercard - Última dígitos: 5555</p>
+                                <p>Vencimiento: 03/2027</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-secondary">Editar</button>
+                                <button class="btn-danger">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="add-payment">
+                        <h3>Agregar Nuevo Método de Pago</h3>
+                        <form class="payment-form">
+                            <div class="form-group">
+                                <label for="cardName">Nombre en la Tarjeta:</label>
+                                <input type="text" id="cardName" placeholder="Juan Pérez" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardNumber">Número de Tarjeta:</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Vencimiento:</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV:</label>
+                                    <input type="text" id="cvv" placeholder="123" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Agregar Tarjeta</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PREFERENCES TAB -->
+                <div id="preferences-tab" class="profile-tab">
+                    <h2>Preferencias</h2>
+                    <form class="preferences-form">
+                        <div class="preference-group">
+                            <h3>Notificaciones</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Recibir ofertas especiales
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Notificaciones de reservas
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Newsletter semanal
+                            </label>
+                        </div>
+
+                        <div class="preference-group">
+                            <h3>Privacidad</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Mostrar perfil público
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Permitir recomendaciones personalizadas
+                            </label>
+                        </div>
+
+                        <div class="preference-group">
+                            <h3>Idioma y Región</h3>
+                            <div class="form-group">
+                                <label for="language">Idioma Preferido:</label>
+                                <select id="language">
+                                    <option selected>Español</option>
+                                    <option>English</option>
+                                    <option>Français</option>
+                                    <option>Deutsch</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">Moneda:</label>
+                                <select id="currency">
+                                    <option selected>EUR (€)</option>
+                                    <option>USD ($)</option>
+                                    <option>GBP (£)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Guardar Preferencias</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sobre LuxeStay</h4>
+                <ul>
+                    <li><a href="about.html">Acerca de Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Prensa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Reservas</h4>
+                <ul>
+                    <li><a href="hotels.html">Buscar Hoteles</a></li>
+                    <li><a href="#">Ofertas Especiales</a></li>
+                    <li><a href="#">Guía de Viajes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxeStay. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+</body>
+</html>

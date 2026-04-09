@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStay - Hoteles Premium</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🏨 LuxeStay</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="pages/about.html">Sobre Nosotros</a></li>
+                    <li><a href="pages/hotels.html">Hoteles</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="openLoginModal()">Login</button>
+                <button class="btn-register" onclick="openRegisterModal()">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="auth-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL REGISTER -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Registrarse</h2>
+            <form class="auth-form">
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Contraseña" required>
+                <input type="password" placeholder="Confirmar Contraseña" required>
+                <button type="submit" class="btn-submit">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" style="background-image: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.7)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+            <div class="hero-content">
+                <h2>Bienvenido a LuxeStay</h2>
+                <p>Descubre los mejores hoteles alrededor del mundo</p>
+                <a href="pages/hotels.html" class="btn-primary">Explorar Hoteles</a>
+            </div>
+        </section>
+
+        <!-- FEATURED SECTION -->
+        <section class="featured">
+            <h2>Nuestras Características</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=250&fit=crop" alt="Hoteles en el mundo" class="feature-image">
+                    <h3>🌍 Hoteles en Todo el Mundo</h3>
+                    <p>Encuentra los mejores alojamientos en diferentes países</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1631049307038-da31f70d5c0f?w=400&h=250&fit=crop" alt="Lujo y confort" class="feature-image">
+                    <h3>✨ Lujo y Confort</h3>
+                    <p>Experiencias Premium con servicios de 5 estrellas</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=250&fit=crop" alt="Mejores precios" class="feature-image">
+                    <h3>💰 Mejores Precios</h3>
+                    <p>Reserva al mejor precio con nuestras ofertas especiales</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=250&fit=crop" alt="Seguro y confiable" class="feature-image">
+                    <h3>🔒 Seguro y Confiable</h3>
+                    <p>Tus datos y reservas protegidas con máxima seguridad</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sobre LuxeStay</h4>
+                <ul>
+                    <li><a href="pages/about.html">Acerca de Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Prensa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Reservas</h4>
+                <ul>
+                    <li><a href="pages/hotels.html">Buscar Hoteles</a></li>
+                    <li><a href="#">Ofertas Especiales</a></li>
+                    <li><a href="#">Guía de Viajes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxeStay. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
